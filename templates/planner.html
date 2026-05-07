@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}{% if active == 'planner' %}Financial Planner{% else %}Investment Recommendations{% endif %} · FinWise AI{% endblock %}
+{% block page_title %}{% if active == 'planner' %}Financial Planner{% else %}Investment Advisor{% endif %}{% endblock %}
+
+{% block content %}
+<div class="fade-in page-stack">
+
+{% if active == 'planner' %}
+<!-- ═══ FINANCIAL PLANNER ════════════════════════════════════════════════ -->
+
+    <div class="grid-2 align-start">
+        <!-- Input Form -->
+        <div class="card">
+            <div class="card-title">Wealth Calculator</div>
+            <form id="plannerForm" class="form-col">
+                <div class="form-group">
+                    <label class="form-label">Monthly Salary (₹)</label>
+                    <input type="number" id="salary" class="form-input" placeholder="50000" value="50000" min="1000" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Annual Salary Growth Rate (%)</label>
+                    <input type="number" id="growthRate" class="form-input" placeholder="8" value="8" min="0" max="50" step="0.5" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Investment % of Income</label>
+                    <input type="number" id="investPct" class="form-input" placeholder="20" value="20" min="1" max="90" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Investment Horizon (Years)</label>
+                    <input type="number" id="years" class="form-input" placeholder="10" value="10" min="1" max="40" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Expected Annual Return (%)</label>
+                    <input type="number" id="annualReturn" class="form-input" placeholder="12" value="12" min="1" max="50" step="0.5" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    Calculate Wealth
+                </button>
+            </form>
+        </div>
+
+        <!-- Results -->
+        <div id="plannerResults">
+            <div class="card">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💰</div>
+                    <div class="empty-state-text">Enter your details to project wealth</div>
+                    <div class="empty-state-sub">See how your money grows over time with compound interest</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rule of 72 Info Card -->
+    <div class="card tip-card">
+        <div class="card-title">💡 Financial Planning Tips</div>
+        <div class="grid-3">
+            <div>
+                <div class="tip-heading">Rule of 72</div>
+                <div class="tip-text">Divide 72 by your expected return rate to find how many years it takes to double your money. At 12% returns, money doubles every 6 years.</div>
+            </div>
+            <div>
+                <div class="tip-heading">50-30-20 Rule</div>
+                <div class="tip-text">Allocate 50% of income to needs, 30% to wants, and 20% to savings/investments for a balanced financial life.</div>
+            </div>
+            <div>
+                <div class="tip-heading">Start Early</div>
+                <div class="tip-text">Investing ₹5,000/month from age 25 at 12% return grows to ~₹3.5 Cr by 60. Starting at 35, it would only be ~₹1.1 Cr.</div>
+            </div>
+        </div>
+    </div>
+
+{% else %}
+<!-- ═══ INVESTMENT RECOMMENDATION ══════════════════════════════════════════ -->
+
+    <div class="grid-2 align-start">
+        <!-- Input Form -->
+        <div class="card">
+            <div class="card-title">Your Investor Profile</div>
+            <form id="recommendForm" class="form-col">
+                <div class="form-group">
+                    <label class="form-label">Risk Tolerance</label>
+                    <select id="riskLevel" class="form-select">
+                        <option value="low">🟢 Low — Capital preservation first</option>
+                        <option value="medium" selected>🟡 Medium — Balanced growth</option>
+                        <option value="high">🔴 High — Maximum returns</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Investment Duration</label>
+                    <select id="duration" class="form-select">
+                        <option value="short">Short Term (< 1 year)</option>
+                        <option value="medium" selected>Medium Term (1–5 years)</option>
+                        <option value="long">Long Term (5+ years)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Liquidity Requirement</label>
+                    <select id="liquidity" class="form-select">
+                        <option value="high">High — Need quick access</option>
+                        <option value="medium" selected>Medium — Some flexibility</option>
+                        <option value="low">Low — Can lock in funds</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tax Saving Priority</label>
+                    <select id="taxPref" class="form-select">
+                        <option value="yes">Yes — Include tax-saving options (80C)</option>
+                        <option value="no" selected>No — No specific tax preference</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    Get Recommendation
+                </button>
+            </form>
+
+            <!-- Links to planner -->
+            <div class="divider"></div>
+            <a href="/planner" class="btn btn-ghost btn-full btn-sm">
+                💰 Calculate Your Wealth Projection →
+            </a>
+        </div>
+
+        <!-- Results -->
+        <div id="recommendResults">
+            <div class="card">
+                <div class="empty-state">
+                    <div class="empty-state-icon">🎯</div>
+                    <div class="empty-state-text">Fill in your profile for a recommendation</div>
+                    <div class="empty-state-sub">Our ML model will suggest the optimal portfolio allocation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Asset class explainer -->
+    <div class="card">
+        <div class="card-title">Asset Classes Explained</div>
+        <div class="grid-4">
+            {% for item in [
+                ('📈', 'Stocks', 'Highest returns, highest volatility. Best for long-term wealth creation.'),
+                ('📊', 'Mutual Funds', 'Professionally managed, diversified. Great for SIP investing.'),
+                ('🏛️', 'Bonds/FDs', 'Low risk, fixed returns. Capital preservation with steady income.'),
+                ('🥇', 'Gold', 'Hedge against inflation. Add 5-15% to any portfolio for stability.')
+            ] %}
+            <div class="asset-box">
+                <div class="asset-icon">{{ item[0] }}</div>
+                <div class="asset-title">{{ item[1] }}</div>
+                <div class="asset-desc">{{ item[2] }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+
+</div>
+{% endblock %}

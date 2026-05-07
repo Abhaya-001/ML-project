@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}AI Chatbot · FinWise AI{% endblock %}
+{% block page_title %}AI Financial Chatbot{% endblock %}
+
+{% block content %}
+<div class="fade-in page-stack-tight chat-page-height">
+
+    <div class="chat-container">
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- Welcome message -->
+            <div class="message ai">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    <strong>Hello! I'm FinWise AI</strong>, your personal financial advisor powered by Google Gemini. 👋
+                    <br><br>
+                    I can help you with:
+                    <ul>
+                        <li>📊 <strong>Stock market analysis</strong> and investment strategies</li>
+                        <li>💰 <strong>Personal finance</strong> and budgeting advice</li>
+                        <li>🌍 <strong>Global & Indian market</strong> insights</li>
+                        <li>📈 <strong>Portfolio management</strong> and risk assessment</li>
+                        <li>🥇 <strong>Gold, bonds</strong> and alternative investments</li>
+                    </ul>
+                    <br>
+                    What would you like to know today?
+                    <div class="disclaimer">⚠️ For educational purposes only. Consult a certified advisor for personal decisions.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <div class="chat-suggestions">
+                <div class="suggestion-chip">How to start investing in 2025?</div>
+                <div class="suggestion-chip">Explain SIP vs lump sum</div>
+                <div class="suggestion-chip">Best sectors to invest now?</div>
+                <div class="suggestion-chip">How to build an emergency fund?</div>
+                <div class="suggestion-chip">What is Piotroski F-Score?</div>
+            </div>
+            <form id="chatForm" class="chat-input-row">
+                <textarea
+                    id="chatInput"
+                    class="chat-input"
+                    placeholder="Ask me anything about finance, investments, markets..."
+                    rows="1"
+                ></textarea>
+                <button type="submit" class="btn btn-primary btn-icon-fixed" id="sendBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

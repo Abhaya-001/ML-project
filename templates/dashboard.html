@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · FinWise AI{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="fade-in page-stack">
+
+    <!-- Welcome Banner -->
+    <div class="hero-banner">
+        <div>
+            <div class="hero-title">
+                Welcome to <span class="hero-accent">FinWise AI</span> 👋
+            </div>
+            <div class="hero-copy">
+                Your intelligent financial companion — real-time market data, AI-powered analysis, stock forecasting, sentiment tracking, and personalized investment recommendations.
+            </div>
+        </div>
+        <a href="/chat" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            Ask AI Advisor
+        </a>
+    </div>
+
+    <!-- Market Overview -->
+    <div>
+        <div class="section-header">
+            <div class="section-title">Market Overview</div>
+            <span class="section-meta">Live data via yFinance</span>
+        </div>
+        <div class="grid-auto">
+            {% if market_data %}
+                {% for item in market_data %}
+                <div class="stat-card clickable" onclick="window.location='/stock'">
+                    <div class="inline-row-top">
+                        <div class="stat-label market-stat-name">{{ item.name }}</div>
+                        <span class="badge {% if item.change >= 0 %}badge-positive{% else %}badge-negative{% endif %}">
+                            {{ '+' if item.change >= 0 else '' }}{{ "%.2f"|format(item.change) }}%
+                        </span>
+                    </div>
+                    <div class="stat-value">
+                        {% if item.price == 'N/A' or item.price_mode == 'na' %}
+                            N/A
+                        {% elif item.price_mode == 'index' %}
+                            {{ "%.2f"|format(item.price) }}<span class="stat-unit"> pts</span>
+                        {% else %}
+                            ₹{{ "%.2f"|format(item.price) }}
+                        {% endif %}
+                    </div>
+                    <div class="stat-change {% if item.change >= 0 %}positive{% else %}negative{% endif %}">
+                        {{ '▲' if item.change >= 0 else '▼' }} {{ item.symbol }}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📊</div>
+                    <div class="empty-state-text">Market data loading...</div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div>
+        <div class="section-header"><div class="section-title">AI-Powered Tools</div></div>
+        <div class="grid-3">
+            <a href="/stock" class="feature-link">
+                <div class="card feature-card">
+                    <div class="feature-emoji">📈</div>
+                    <div class="feature-title">Stock Analyzer</div>
+                    <div class="feature-desc">Candlestick charts, technical indicators, Piotroski F-Score, and Prophet forecasting for any ticker.</div>
+                    <div class="feature-cta">Analyze Now →</div>
+                </div>
+            </a>
+            <a href="/news" class="feature-link">
+                <div class="card feature-card">
+                    <div class="feature-emoji">📰</div>
+                    <div class="feature-title">News Sentiment</div>
+                    <div class="feature-desc">Real-time financial news analyzed with BERT/rule-based sentiment classification into Positive, Neutral, and Negative.</div>
+                    <div class="feature-cta">View Sentiment →</div>
+                </div>
+            </a>
+            <a href="/recommend" class="feature-link">
+                <div class="card feature-card">
+                    <div class="feature-emoji">🎯</div>
+                    <div class="feature-title">Investment Advisor</div>
+                    <div class="feature-desc">ML-powered portfolio recommendations based on your risk profile, duration, liquidity needs, and tax preferences.</div>
+                    <div class="feature-cta">Get Advice →</div>
+                </div>
+            </a>
+            <a href="/chat" class="feature-link">
+                <div class="card feature-card">
+                    <div class="feature-emoji">🤖</div>
+                    <div class="feature-title">AI Chatbot</div>
+                    <div class="feature-desc">Ask anything about finance — powered by Google Gemini. Get personalized, expert-level financial guidance instantly.</div>
+                    <div class="feature-cta">Chat Now →</div>
+                </div>
+            </a>
+            <a href="/planner" class="feature-link">
+                <div class="card feature-card">
+                    <div class="feature-emoji">💰</div>
+                    <div class="feature-title">Wealth Planner</div>
+                    <div class="feature-desc">Project your financial future using compound growth formulas. Visualize wealth accumulation over years.</div>
+                    <div class="feature-cta">Plan Wealth →</div>
+                </div>
+            </a>
+            <a href="/gold" class="feature-link">
+                <div class="card feature-card">
+                    <div class="feature-emoji">🥇</div>
+                    <div class="feature-title">Gold Predictor</div>
+                    <div class="feature-desc">ML-powered gold price forecasting with historical charts and AI-generated market analysis from Gemini.</div>
+                    <div class="feature-cta">Predict Gold →</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="disclaimer-box">
+        <div class="disclaimer-box-text">
+            ⚠️ <strong>Disclaimer:</strong> FinWise AI is for educational and informational purposes only. All market data, forecasts, and recommendations are generated by AI models and should not be considered as certified financial advice. Always consult a SEBI-registered financial advisor before making investment decisions.
+        </div>
+    </div>
+
+</div>
+{% endblock %}

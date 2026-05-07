@@ -1,0 +1,13 @@
+flask
+pandas
+numpy
+yfinance
+plotly
+prophet
+scikit-learn
+transformers
+torch
+python-dotenv
+requests
+newsapi-python
+

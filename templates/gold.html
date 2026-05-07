@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Gold Predictor · FinWise AI{% endblock %}
+{% block page_title %}Gold Price Predictor{% endblock %}
+
+{% block content %}
+<div class="fade-in page-stack-tight">
+
+    <!-- Controls -->
+    <div class="card">
+        <div class="card-title">Gold Price Forecast Settings</div>
+        <form id="goldForm">
+            <div class="inline-row">
+                <div class="form-group input-min-200">
+                    <label class="form-label">Forecast Horizon (Days)</label>
+                    <select id="goldDays" class="form-select">
+                        <option value="7">7 Days</option>
+                        <option value="14">14 Days</option>
+                        <option value="30" selected>30 Days</option>
+                        <option value="60">60 Days</option>
+                        <option value="90">90 Days</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-gold btn-height-42">
+                    🥇 Predict Gold Price
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info Banner -->
+    <div class="banner-note">
+        <div class="banner-icon">🥇</div>
+        <div>
+            <div class="banner-title">About This Model</div>
+            <div class="banner-text">
+                International spot gold (USD/oz) is converted to approximate ₹/troy oz using live USD/INR. Forecasts use moving averages, volatility, and lag features; AI commentary summarizes the model output in INR terms.
+            </div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div id="goldResults">
+        <div class="loader"><div class="spinner"></div>Loading gold data...</div>
+    </div>
+
+    <!-- Gold Factors -->
+    <div class="card">
+        <div class="card-title">Key Gold Price Drivers</div>
+        <div class="grid-3">
+            {% for item in [
+                ('🏦', 'Central Bank Policy', 'Interest rate decisions by the Fed and RBI directly impact gold. Lower rates → higher gold prices.'),
+                ('💵', 'US Dollar Strength', 'Gold trades inversely to USD. A weaker dollar makes gold cheaper for global buyers, pushing prices up.'),
+                ('🌍', 'Geopolitical Risk', 'Wars, sanctions, and economic crises drive safe-haven demand for gold as a store of value.'),
+                ('📊', 'Inflation Data', 'Gold is a classic inflation hedge. Rising CPI often correlates with gold price increases.'),
+                ('📈', 'ETF Demand', 'Gold ETF inflows/outflows signal institutional sentiment and can move spot prices significantly.'),
+                ('💎', 'Jewelry & Industrial', 'India and China account for ~50% of global gold demand. Festive seasons drive seasonal price increases.')
+            ] %}
+            <div class="asset-box">
+                <div class="asset-icon">{{ item[0] }}</div>
+                <div class="asset-title">{{ item[1] }}</div>
+                <div class="asset-desc">{{ item[2] }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

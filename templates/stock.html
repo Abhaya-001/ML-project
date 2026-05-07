@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Stock Analyzer · FinWise AI{% endblock %}
+{% block page_title %}Stock Analyzer{% endblock %}
+
+{% block content %}
+<div class="fade-in page-stack-tight">
+
+    <!-- Search Form -->
+    <div class="card">
+        <div class="card-title">Analyze a Stock</div>
+        <form id="stockForm">
+            <div class="inline-row">
+                <div class="form-group input-grow input-min-180">
+                    <label class="form-label">Ticker Symbol</label>
+                    <input type="text" id="tickerInput" class="form-input" placeholder="e.g. AAPL, RELIANCE.NS, TCS.NS" value="AAPL" required>
+                </div>
+                <div class="form-group input-min-140">
+                    <label class="form-label">Time Period</label>
+                    <select id="periodSelect" class="form-select">
+                        <option value="3mo">3 Months</option>
+                        <option value="6mo">6 Months</option>
+                        <option value="1y" selected>1 Year</option>
+                        <option value="2y">2 Years</option>
+                        <option value="5y">5 Years</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-height-42">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Analyze
+                </button>
+            </div>
+        </form>
+
+        <!-- Popular Tickers -->
+        <div class="quick-picks">
+            <span class="quick-picks-label">Quick pick:</span>
+            {% for sym in ['AAPL', 'GOOGL', 'MSFT', 'TSLA', 'RELIANCE.NS', 'TCS.NS', 'INFY.NS', 'AMZN'] %}
+            <button onclick="document.getElementById('tickerInput').value='{{ sym }}'" class="btn btn-ghost btn-sm">{{ sym }}</button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Results Area -->
+    <div id="stockResults" class="hidden">
+        <div class="empty-state">
+            <div class="empty-state-icon">📊</div>
+            <div class="empty-state-text">Enter a ticker above to analyze</div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

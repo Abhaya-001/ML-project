@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}News Sentiment · FinWise AI{% endblock %}
+{% block page_title %}News Sentiment Analysis{% endblock %}
+
+{% block content %}
+<div class="fade-in page-stack-tight">
+
+    <!-- Search Form -->
+    <div class="card">
+        <div class="card-title">Search Financial News</div>
+        <form id="newsForm">
+            <div class="inline-row">
+                <div class="form-group input-grow input-min-200">
+                    <label class="form-label">Topic / Keyword</label>
+                    <input type="text" id="newsQuery" class="form-input" placeholder="e.g. AAPL earnings, RBI policy, gold market...">
+                </div>
+                <button type="submit" class="btn btn-primary btn-height-42">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    Analyze
+                </button>
+            </div>
+        </form>
+        <div class="quick-picks">
+            <span class="quick-picks-label">Quick topics:</span>
+            {% for topic in ['Stock market', 'Bitcoin crypto', 'Federal Reserve', 'Gold prices', 'Nifty India', 'Tech stocks', 'Oil prices'] %}
+            <button onclick="document.getElementById('newsQuery').value='{{ topic }}'" class="btn btn-ghost btn-sm">{{ topic }}</button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Sentiment Summary -->
+    <div class="card" id="newsSummary">
+        <div class="loader"><div class="spinner"></div>Loading sentiment...</div>
+    </div>
+
+    <!-- News Grid -->
+    <div id="newsGrid">
+        <div class="loader"><div class="spinner"></div>Fetching articles...</div>
+    </div>
+
+</div>
+{% endblock %}
