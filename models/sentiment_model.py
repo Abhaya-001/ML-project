@@ -1,16 +1,24 @@
+import os
 import re
 
-# Try to import transformers for BERT-based sentiment
-try:
-    from transformers import pipeline
-    _sentiment_pipeline = pipeline(
-        "sentiment-analysis",
-        model="distilbert-base-uncased-finetuned-sst-2-english",
-        max_length=512,
-        truncation=True
-    )
-    BERT_AVAILABLE = True
-except Exception:
+# Optional BERT sentiment: disabled by default for fast/stable local startup.
+# Enable only when runtime dependencies are ready by setting USE_BERT_SENTIMENT=true.
+USE_BERT_SENTIMENT = os.getenv("USE_BERT_SENTIMENT", "false").lower() in {"1", "true", "yes", "on"}
+
+if USE_BERT_SENTIMENT:
+    try:
+        from transformers import pipeline
+        _sentiment_pipeline = pipeline(
+            "sentiment-analysis",
+            model="distilbert-base-uncased-finetuned-sst-2-english",
+            max_length=512,
+            truncation=True
+        )
+        BERT_AVAILABLE = True
+    except Exception:
+        BERT_AVAILABLE = False
+        _sentiment_pipeline = None
+else:
     BERT_AVAILABLE = False
     _sentiment_pipeline = None
 

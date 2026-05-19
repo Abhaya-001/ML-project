@@ -141,14 +141,17 @@ def analyze_news():
     from utils.news_api import fetch_financial_news
     from models.sentiment_model import analyze_news_batch, get_sentiment_summary
 
-    data = request.get_json()
-    query = data.get("query", "finance stock market")
+    try:
+        data = request.get_json(silent=True) or {}
+        query = data.get("query", "finance stock market")
 
-    articles = fetch_financial_news(query=query, page_size=12)
-    analyzed = analyze_news_batch(articles)
-    summary = get_sentiment_summary(analyzed)
+        articles = fetch_financial_news(query=query, page_size=12)
+        analyzed = analyze_news_batch(articles)
+        summary = get_sentiment_summary(analyzed)
 
-    return jsonify({"articles": analyzed, "summary": summary})
+        return jsonify({"articles": analyzed, "summary": summary})
+    except Exception as e:
+        return jsonify({"articles": [], "summary": {}, "error": f"News analysis failed: {str(e)}"}), 500
 
 
 # ─── Recommendation ───────────────────────────────────────────────────────────

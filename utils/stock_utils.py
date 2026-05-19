@@ -97,69 +97,48 @@ def get_stock_info(ticker: str) -> dict:
 
 
 def create_candlestick_chart(df: pd.DataFrame, ticker: str) -> str:
-    """Create Yahoo Finance-style Mountain chart with area fill."""
+    """Create candlestick chart with OHLC data."""
     fig = go.Figure()
 
-    # Clean data: Replace 0.0 with NaN, then drop NaNs so Plotly doesn't plot 0s
-    df['Close'] = df['Close'].replace(0, pd.NA)
-    valid_df = df.dropna(subset=['Close'])
+    # Clean data: Replace 0.0 with NaN, then drop NaNs
+    df = df.replace(0, pd.NA)
+    valid_df = df.dropna(subset=['Open', 'High', 'Low', 'Close'])
 
     if valid_df.empty:
         return fig.to_json()
 
-    close = valid_df['Close']
-    dates = valid_df['Date']
-    
-    # Get previous close for reference line
-    prev_close = float(close.iloc[0])
-    current_price = float(close.iloc[-1])
+    # Plotly.py may emit binary-encoded arrays for pandas/numpy inputs.
+    # Convert to plain Python lists so Plotly.js renders reliably in browser.
+    x_values = valid_df['Date'].dt.strftime('%Y-%m-%d').tolist()
+    open_values = valid_df['Open'].astype(float).tolist()
+    high_values = valid_df['High'].astype(float).tolist()
+    low_values = valid_df['Low'].astype(float).tolist()
+    close_values = valid_df['Close'].astype(float).tolist()
 
-    # Mountain line with area fill
-    fig.add_trace(go.Scatter(
-        x=dates,
-        y=close,
-        mode='lines',
+    # Candlestick chart
+    fig.add_trace(go.Candlestick(
+        x=x_values,
+        open=open_values,
+        high=high_values,
+        low=low_values,
+        close=close_values,
         name=ticker,
-        line=dict(color='#00d4aa', width=1.8),
-        fill='tozeroy',
-        fillgradient=dict(type='vertical', colorscale=[[0, 'rgba(0, 212, 170, 0.0)'], [1, 'rgba(0, 212, 170, 0.35)']]),
-        hovertemplate='₹%{y:,.2f}<extra></extra>',
-        connectgaps=True, # Prevents broken lines across missing data
+        increasing_line_color='#00d4aa',
+        decreasing_line_color='#ff6b6b',
+        increasing_fillcolor='#00d4aa',
+        decreasing_fillcolor='#ff6b6b'
     ))
 
-    # Current price dot
-    fig.add_trace(go.Scatter(
-        x=[dates.iloc[-1]],
-        y=[current_price],
-        mode='markers',
-        marker=dict(color='#00d4aa', size=7),
-        showlegend=False,
-        hoverinfo='skip',
-    ))
-
-    # Previous close dashed line
+    # Current price line
+    current_price = float(valid_df['Close'].iloc[-1])
     fig.add_hline(
-        y=prev_close,
-        line_dash='dash',
-        line_color='rgba(148, 163, 184, 0.4)',
-        line_width=1,
-        annotation_text=f'₹{prev_close:,.2f}',
-        annotation_position='right',
-        annotation_font=dict(color='#94a3b8', size=10),
-    )
-
-    # Current price label
-    fig.add_annotation(
-        x=dates.iloc[-1], 
         y=current_price,
-        text=f' ₹{current_price:,.2f}',
-        showarrow=False,
-        font=dict(color='#00d4aa', size=11, family='DM Sans'),
-        xanchor='left',
-        bgcolor='rgba(0,212,170,0.15)',
-        bordercolor='#00d4aa',
-        borderwidth=1,
-        borderpad=3,
+        line_dash='dot',
+        line_color='rgba(0, 212, 170, 0.7)',
+        line_width=1,
+        annotation_text=f'₹{current_price:,.2f}',
+        annotation_position='right',
+        annotation_font=dict(color='#00d4aa', size=10),
     )
 
     fig.update_layout(
@@ -201,7 +180,6 @@ def create_candlestick_chart(df: pd.DataFrame, ticker: str) -> str:
             tickfont=dict(color='#64748b', size=11),
             side='right',
             tickformat=',.2f',
-            rangemode='normal', # THIS FIXES THE CHART DROPPING TO ZERO
             autorange=True,
             fixedrange=False,
         ),

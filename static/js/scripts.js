@@ -43,63 +43,6 @@ function renderChart(containerId, chartJson) {
             responsive: true,
             displayModeBar: true,
             scrollZoom: true
-        }).then((gd) => {
-            // Fix Plotly 'tozeroy' autorange to 0 bug (only for line/scatter charts with y-data)
-            if (!gd.data || gd.data.length === 0 || !gd.data[0].y || !gd.data[0].x) {
-                return; // Not a compatible chart, skip the fix
-            }
-            
-            gd.on('plotly_relayout', function(eventData) {
-                if (!gd.data || gd.data.length === 0 || !gd.data[0].y || !gd.data[0].x) return;
-                
-                if (eventData['xaxis.range[0]'] || eventData['xaxis.autorange']) {
-                    let minX, maxX;
-                    if (eventData['xaxis.autorange']) {
-                        minX = new Date(gd.data[0].x[0]).getTime();
-                        maxX = new Date(gd.data[0].x[gd.data[0].x.length - 1]).getTime();
-                    } else {
-                        minX = new Date(eventData['xaxis.range[0]']).getTime();
-                        maxX = new Date(eventData['xaxis.range[1]']).getTime();
-                    }
-
-                    const xData = gd.data[0].x;
-                    const yData = gd.data[0].y;
-                    let minY = Infinity;
-                    let maxY = -Infinity;
-
-                    for (let i = 0; i < xData.length; i++) {
-                        const xTime = new Date(xData[i]).getTime();
-                        if (xTime >= minX && xTime <= maxX) {
-                            if (yData[i] < minY) minY = yData[i];
-                            if (yData[i] > maxY) maxY = yData[i];
-                        }
-                    }
-
-                    if (minY !== Infinity && maxY !== -Infinity) {
-                        const range = maxY - minY || 1;
-                        const update = {
-                            'yaxis.range': [minY - range * 0.1, maxY + range * 0.1],
-                            'yaxis.autorange': false
-                        };
-                        // Prevent infinite loop by checking if we actually need to update
-                        if (!eventData['yaxis.range[0]']) {
-                            Plotly.relayout(gd, update);
-                        }
-                    }
-                }
-            });
-
-            // Trigger initial rescale to fix initial load
-            const initY = gd.data[0].y.filter(y => y !== null && y !== undefined);
-            if (initY.length > 0) {
-                const initMin = Math.min(...initY);
-                const initMax = Math.max(...initY);
-                const rng = initMax - initMin || 1;
-                Plotly.relayout(gd, {
-                    'yaxis.range': [initMin - rng * 0.1, initMax + rng * 0.1],
-                    'yaxis.autorange': false
-                });
-            }
         });
     } catch (e) {
         console.error("Error rendering chart:", e);
@@ -336,6 +279,8 @@ function renderStockResults(data) {
                 </div>
             </div>
 
+            </div>
+
             <!-- Price Chart -->
             <div class="card">
                 <div class="card-title">Price Chart</div>
@@ -433,8 +378,13 @@ async function loadNews(query) {
             body: JSON.stringify({ query })
         });
         const data = await res.json();
+        if (!res.ok) {
+            throw new Error(data.error || 'News service error');
+        }
         renderNews(data.articles, data.summary);
     } catch (e) {
+        const message = e?.message || 'Failed to load news';
+        document.getElementById('newsSummary').innerHTML = `<div class="empty-state"><div class="empty-state-icon">⚠️</div><div class="empty-state-text">${message}</div></div>`;
         document.getElementById('newsGrid').innerHTML = `<div class="empty-state"><div class="empty-state-icon">❌</div><div class="empty-state-text">Failed to load news</div></div>`;
     }
 }
